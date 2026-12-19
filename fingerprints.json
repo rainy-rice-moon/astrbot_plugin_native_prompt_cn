@@ -550,6 +550,1400 @@
           ]
         }
       }
+    },
+    "astr_agent_runtime.subagents.delivery": {
+      "AgentResultDelivery._notify": {
+        "sha256": "3a31f1ca7bd575004ad2187bf251dab0d60166b00dd916cacc767ad84d5a18df",
+        "sites": {
+          "346": [
+            "subagent_result_prompt",
+            "constant",
+            {}
+          ]
+        }
+      }
+    },
+    "agent.runners.tool_loop_agent_runner": {
+      "ToolLoopAgentRunner._append_pending_follow_ups": {
+        "sha256": "060bb6eb82d33f2b57f414ada92679fc7b1222b36dd9594948f2d7fe19af0b20",
+        "sites": {
+          "162": [
+            "steer_reminder",
+            "constant",
+            {}
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._build_tool_requery_context": {
+        "sha256": "19770f656d7c324488a48858931a484acccdd5d40738f785d688cec791ba7760",
+        "sites": {
+          "22": [
+            "skills_like_requery",
+            "attr_format",
+            {
+              "tool_names": "tool_names"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._resolve_tool_exec": {
+        "sha256": "6a27e2db5b38ffd92c7fd54fc9cf3ae0dbeffa80f5f62e7c0669a79ec84a8837",
+        "sites": {
+          "276": [
+            "skills_like_requery_repair",
+            "attr",
+            {
+              "attr": "SKILLS_LIKE_REQUERY_REPAIR_INSTRUCTION"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._step": {
+        "sha256": "0f483d159aa1b71edc358dea1a0077779ad99e903c9356f450563678bcadc228",
+        "sites": {
+          "863": [
+            "max_steps_reached",
+            "attr",
+            {
+              "attr": "MAX_STEPS_REACHED_PROMPT"
+            }
+          ],
+          "1046": [
+            "step_budget_80",
+            "constant",
+            {}
+          ],
+          "1049": [
+            "step_budget_90",
+            "constant",
+            {}
+          ],
+          "1052": [
+            "step_budget_95",
+            "constant",
+            {}
+          ],
+          "1223": [
+            "step_budget_notice",
+            "fstring",
+            {
+              "percent": 1,
+              "used_steps": 3,
+              "max_steps": 5,
+              "remaining": 7,
+              "guidance": 9
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._step_until_done": {
+        "sha256": "b03ff5e87a94bb4d9fe1fb2f42638a52082e386ec546b2e746097f2e8c459f23",
+        "sites": {
+          "139": [
+            "max_steps_reached",
+            "attr",
+            {
+              "attr": "MAX_STEPS_REACHED_PROMPT"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._build_repeated_tool_call_guidance": {
+        "sha256": "48bfd33fc65eedc490e6a0733bdf9fa88d0adf7779d48ab61169753d8e50da5f",
+        "sites": {
+          "16": [
+            "repeated_tool_l1",
+            "attr_format",
+            {
+              "tool_name": "tool_name",
+              "streak": "streak"
+            }
+          ],
+          "27": [
+            "repeated_tool_l3",
+            "attr_format",
+            {
+              "tool_name": "tool_name",
+              "streak": "streak"
+            }
+          ],
+          "31": [
+            "repeated_tool_l2",
+            "attr_format",
+            {
+              "tool_name": "tool_name",
+              "streak": "streak"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._materialize_large_tool_result": {
+        "sha256": "41c768086879f8d07a661877f8fee3f79ca177be225ec557e972d91164fc4e7f",
+        "sites": {
+          "25": [
+            "tool_overflow_notice",
+            "attr_format",
+            {
+              "overflow_path": "overflow_path",
+              "read_tool_hint": "read_tool_hint"
+            }
+          ]
+        }
+      }
+    },
+    "agent.context.compressor": {
+      "LLMSummaryCompressor.__init__": {
+        "sha256": "56f4ba3c37d8d6a34d9e999bc2c72f50195c558d9f8f62603c42ebc30f00ef53",
+        "sites": {
+          "64": [
+            "compress_default_instruction",
+            "constant",
+            {}
+          ]
+        }
+      },
+      "LLMSummaryCompressor.__call__": {
+        "sha256": "311e587423b2195ab85d3256a0f57043f2d8a781eb90f301f3af8784fb611e5a",
+        "sites": {
+          "424": [
+            "compress_request",
+            "fstring",
+            {
+              "instruction": 1,
+              "continuation": 3
+            }
+          ],
+          "629": [
+            "compress_task_continuation",
+            "attr",
+            {
+              "attr": "TASK_CONTINUATION_INSTRUCTION"
+            }
+          ]
+        }
+      }
+    },
+    "agent_input": {
+      "append_system_reminders": {
+        "sha256": "85c3aa446511edca998bdad881cb13f1ce5fa3e36926d6dcccecb3ee1217d8da",
+        "sites": {
+          "90": [
+            "reminder_user",
+            "fstring",
+            {
+              "user_id": 1,
+              "user_nickname": 3
+            }
+          ],
+          "197": [
+            "reminder_group",
+            "fstring",
+            {
+              "group_name": 1
+            }
+          ],
+          "121": [
+            "reminder_datetime",
+            "fstring",
+            {
+              "current_time": 1,
+              "weekday": 3
+            }
+          ]
+        }
+      }
+    },
+    "message.mention_render": {
+      "_self_reminder_text": {
+        "sha256": "5d60d3e1621a579c6295c5f43c888f3f83efa24cc545b932ae10c65bb956802c",
+        "sites": {
+          "9": [
+            "mention_self_reminder",
+            "fstring",
+            {
+              "label": 1,
+              "self_id": 3
+            }
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.knowledge_base": {
+      "apply_knowledge_base": {
+        "sha256": "c0be62fec4d1ad3ab2de94c28074cfffbb3fba9d188540cdfb53b12babb119c7",
+        "sites": {
+          "123": [
+            "kb_results",
+            "fstring",
+            {
+              "kb_result": 1
+            }
+          ]
+        }
+      }
+    },
+    "utils.image_input": {
+      "prepare_request_images": {
+        "sha256": "054d91fca18a23e9633ed6a0ead832bf8e9216303749334b85adca930014ba4f",
+        "sites": {
+          "1100": [
+            "image_skipped_notice",
+            "constant",
+            {}
+          ],
+          "770": [
+            "image_animation_notice",
+            "constant",
+            {}
+          ]
+        }
+      }
+    },
+    "agent_media": {
+      "_request_img_caption": {
+        "sha256": "807839b1f216fbea482f57162970a4502fb81517f70089b648ae9c7a6ebec012",
+        "sites": {
+          "62": [
+            "animation_caption_notice",
+            "format",
+            {
+              "indices": "indices"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "4.30.4": {
+    "astr_agent_runtime.main_agent.builder": {
+      "build_main_agent": {
+        "sha256": "58a79d450f431ec320779f8335da2956ceb47ae3aca82bc7b131bbbb9844d0bd",
+        "sites": {
+          "580": [
+            "tools_progressive",
+            "name",
+            {}
+          ],
+          "584": [
+            "live",
+            "name",
+            {}
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.persona": {
+      "apply_persona": {
+        "sha256": "8954bb71c0f16bfffcb394350470087ca9b2c7aa5fec665b37ee5cd9bd743cc5",
+        "sites": {
+          "69": [
+            "chatui_genui",
+            "name",
+            {}
+          ],
+          "155": [
+            "chatui_persona",
+            "name",
+            {}
+          ]
+        }
+      },
+      "apply_safety_instructions": {
+        "sha256": "47ab0c082f67fe2662da5dc313d5ad9307156f1f37f93f51266ce33638108571",
+        "sites": {
+          "33": [
+            "safety",
+            "name",
+            {}
+          ]
+        }
+      },
+      "apply_skills": {
+        "sha256": "6dc397dead68c3380ade7e67ea37ae59c140f1fa80f61300f4a25786211921f3",
+        "sites": {
+          "291": [
+            "skills_no_runtime",
+            "constant",
+            {}
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.workspace": {
+      "apply_workspace_instructions": {
+        "sha256": "b837c59e1c587f2b44bd9e5bfd9ae4dbbdc522b092ace0f5d30c167a9e7a8e13",
+        "sites": {
+          "107": [
+            "workspace_extra_source",
+            "joined",
+            {
+              "path": "extra_prompt_path",
+              "text": "extra_prompt"
+            }
+          ],
+          "29": [
+            "workspace_extra_header",
+            "header",
+            {}
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.computer_use": {
+      "_build_local_mode_prompt": {
+        "sha256": "7e7ea9085b51a03498d2264f9842df667e96404c6bd13373fcbb3e886e7086c0",
+        "sites": {
+          "23": [
+            "shell_posix",
+            "constant",
+            {}
+          ],
+          "37": [
+            "shell_pwsh",
+            "constant",
+            {}
+          ],
+          "39": [
+            "shell_win",
+            "constant",
+            {}
+          ],
+          "27": [
+            "local",
+            "joined",
+            {
+              "os": "system_name",
+              "shell": "shell_hint"
+            }
+          ],
+          "46": [
+            "local_windows_appcontainer",
+            "constant",
+            {}
+          ]
+        }
+      },
+      "_apply_sandbox_tools": {
+        "sha256": "5a5787ce7b1de8d60d0ffe9f367926c2681d25f1f0921cbd4d60fe5e2e165810",
+        "sites": {
+          "117": [
+            "neo_path",
+            "constant",
+            {}
+          ],
+          "120": [
+            "neo_skills",
+            "constant",
+            {}
+          ],
+          "149": [
+            "cua",
+            "constant",
+            {}
+          ],
+          "265": [
+            "sandbox",
+            "name",
+            {}
+          ]
+        }
+      },
+      "apply_computer_use": {
+        "sha256": "457b015fd4e2dac877cadc2af0864779334243e1e8d2ce85e1f277a154fa3eb8",
+        "sites": {
+          "107": [
+            "local_network",
+            "name",
+            {}
+          ],
+          "127": [
+            "local_network",
+            "name",
+            {}
+          ]
+        }
+      },
+      "get_workspace_instructions": {
+        "sha256": "10c54868b0049e346668cab66c93efe7bcfb79709ea4f0de08b4ec13fc50ca29",
+        "sites": {
+          "15": [
+            "workspace",
+            "joined",
+            {
+              "workspace": "workspace_root"
+            }
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.web_search": {
+      "_get_citation_instructions": {
+        "sha256": "6a7d2f797487feaa51547b9f8699cd2ccd31bc481269d4666447098e6e26e88f",
+        "sites": {
+          "35": [
+            "web_citation",
+            "name",
+            {}
+          ],
+          "55": [
+            "web_citation",
+            "name",
+            {}
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.subagent": {
+      "apply_subagents": {
+        "sha256": "105e46e52acc4d905e9cbbbb3ff978aef6b5ef7e8c9daeb6043bcea045f9429d",
+        "sites": {
+          "131": [
+            "subagent",
+            "fstring",
+            {
+              "agent_configs": 1
+            }
+          ]
+        }
+      }
+    },
+    "skills.skill_manager": {
+      "build_skills_prompt": {
+        "sha256": "7b08a917d0580a637d40ed08a070be7ca066c38f4b5181acf3d6ec9059a2dc7e",
+        "sites": {
+          "115": [
+            "skill_no_desc",
+            "constant",
+            {}
+          ],
+          "191": [
+            "skill_read_more",
+            "constant",
+            {}
+          ],
+          "135": [
+            "skill_row",
+            "joined",
+            {
+              "name": "display_name",
+              "description": "description",
+              "path": "rendered_path"
+            }
+          ],
+          "38": [
+            "skills",
+            "joined",
+            {
+              "skills": "skills_block",
+              "example_command": "example_command"
+            }
+          ]
+        }
+      }
+    },
+    "star.context": {
+      "Context.tool_loop_agent": {
+        "sha256": "99745e095d44d81b8fe134898168cdf6b9c093deab1a4bc39cda2c52dfce8bc4",
+        "sites": {
+          "399": [
+            "local_network",
+            "name",
+            {}
+          ],
+          "495": [
+            "local_network",
+            "name",
+            {}
+          ]
+        }
+      }
+    },
+    "pipeline.process_stage.method.agent_sub_stages.webchat": {
+      "generate_conversation_title": {
+        "sha256": "541579daaac77232c96ee82707a3095f05d31527ed443583cab128ac4c9c6149",
+        "sites": {
+          "127": [
+            "chatui_title",
+            "constant",
+            {}
+          ],
+          "128": [
+            "chatui_title_query",
+            "joined",
+            {
+              "user_prompt": "user_prompt"
+            }
+          ]
+        }
+      }
+    },
+    "cron.manager": {
+      "CronJobManager._run_active_agent_job": {
+        "sha256": "22a473bf086d76bb59d8146f63901377be9aff5f626a72a7c502e3c57e560497",
+        "sites": {
+          "149": [
+            "cron",
+            "format",
+            {
+              "cron_job": "cron_job"
+            }
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.tool_executor": {
+      "FunctionToolExecutor._do_handoff_background": {
+        "sha256": "988e920cd67ea5a4120a05924b6b9d9eb8104e4c5e2edcf8b94546614bb35c2d",
+        "sites": {
+          "134": [
+            "background",
+            "format",
+            {
+              "background_task_result": "background_task_result"
+            }
+          ]
+        }
+      },
+      "FunctionToolExecutor._execute_background": {
+        "sha256": "c9c8eb62cd632de790d854cad174620658b148a2a40c1bbaa04e209eafd7ee82",
+        "sites": {
+          "108": [
+            "background",
+            "format",
+            {
+              "background_task_result": "background_task_result"
+            }
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.subagents.delivery": {
+      "AgentResultDelivery._notify": {
+        "sha256": "3a31f1ca7bd575004ad2187bf251dab0d60166b00dd916cacc767ad84d5a18df",
+        "sites": {
+          "346": [
+            "subagent_result_prompt",
+            "constant",
+            {}
+          ]
+        }
+      }
+    },
+    "agent.runners.tool_loop_agent_runner": {
+      "ToolLoopAgentRunner._append_pending_follow_ups": {
+        "sha256": "060bb6eb82d33f2b57f414ada92679fc7b1222b36dd9594948f2d7fe19af0b20",
+        "sites": {
+          "162": [
+            "steer_reminder",
+            "constant",
+            {}
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._build_tool_requery_context": {
+        "sha256": "19770f656d7c324488a48858931a484acccdd5d40738f785d688cec791ba7760",
+        "sites": {
+          "22": [
+            "skills_like_requery",
+            "attr_format",
+            {
+              "tool_names": "tool_names"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._resolve_tool_exec": {
+        "sha256": "6a27e2db5b38ffd92c7fd54fc9cf3ae0dbeffa80f5f62e7c0669a79ec84a8837",
+        "sites": {
+          "276": [
+            "skills_like_requery_repair",
+            "attr",
+            {
+              "attr": "SKILLS_LIKE_REQUERY_REPAIR_INSTRUCTION"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._step": {
+        "sha256": "f1807c7fdbf1be3b78efb08c46a1136c0379a7a7280d2bd18c21236831f53e0f",
+        "sites": {
+          "861": [
+            "max_steps_reached",
+            "attr",
+            {
+              "attr": "MAX_STEPS_REACHED_PROMPT"
+            }
+          ],
+          "1043": [
+            "step_budget_80",
+            "constant",
+            {}
+          ],
+          "1046": [
+            "step_budget_90",
+            "constant",
+            {}
+          ],
+          "1049": [
+            "step_budget_95",
+            "constant",
+            {}
+          ],
+          "1220": [
+            "step_budget_notice",
+            "fstring",
+            {
+              "percent": 1,
+              "used_steps": 3,
+              "max_steps": 5,
+              "remaining": 7,
+              "guidance": 9
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._step_until_done": {
+        "sha256": "b03ff5e87a94bb4d9fe1fb2f42638a52082e386ec546b2e746097f2e8c459f23",
+        "sites": {
+          "139": [
+            "max_steps_reached",
+            "attr",
+            {
+              "attr": "MAX_STEPS_REACHED_PROMPT"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._build_repeated_tool_call_guidance": {
+        "sha256": "48bfd33fc65eedc490e6a0733bdf9fa88d0adf7779d48ab61169753d8e50da5f",
+        "sites": {
+          "16": [
+            "repeated_tool_l1",
+            "attr_format",
+            {
+              "tool_name": "tool_name",
+              "streak": "streak"
+            }
+          ],
+          "27": [
+            "repeated_tool_l3",
+            "attr_format",
+            {
+              "tool_name": "tool_name",
+              "streak": "streak"
+            }
+          ],
+          "31": [
+            "repeated_tool_l2",
+            "attr_format",
+            {
+              "tool_name": "tool_name",
+              "streak": "streak"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._materialize_large_tool_result": {
+        "sha256": "41c768086879f8d07a661877f8fee3f79ca177be225ec557e972d91164fc4e7f",
+        "sites": {
+          "25": [
+            "tool_overflow_notice",
+            "attr_format",
+            {
+              "overflow_path": "overflow_path",
+              "read_tool_hint": "read_tool_hint"
+            }
+          ]
+        }
+      }
+    },
+    "agent.context.compressor": {
+      "LLMSummaryCompressor.__init__": {
+        "sha256": "56f4ba3c37d8d6a34d9e999bc2c72f50195c558d9f8f62603c42ebc30f00ef53",
+        "sites": {
+          "64": [
+            "compress_default_instruction",
+            "constant",
+            {}
+          ]
+        }
+      },
+      "LLMSummaryCompressor.__call__": {
+        "sha256": "6c928ae5998dd8f8bc4358aee86e674fb7f52bb938b8b35c5e90220a9b33e868",
+        "sites": {
+          "415": [
+            "compress_request",
+            "fstring",
+            {
+              "instruction": 1,
+              "continuation": 3
+            }
+          ],
+          "650": [
+            "compress_task_continuation",
+            "attr",
+            {
+              "attr": "TASK_CONTINUATION_INSTRUCTION"
+            }
+          ]
+        }
+      }
+    },
+    "agent_input": {
+      "append_system_reminders": {
+        "sha256": "85c3aa446511edca998bdad881cb13f1ce5fa3e36926d6dcccecb3ee1217d8da",
+        "sites": {
+          "90": [
+            "reminder_user",
+            "fstring",
+            {
+              "user_id": 1,
+              "user_nickname": 3
+            }
+          ],
+          "197": [
+            "reminder_group",
+            "fstring",
+            {
+              "group_name": 1
+            }
+          ],
+          "121": [
+            "reminder_datetime",
+            "fstring",
+            {
+              "current_time": 1,
+              "weekday": 3
+            }
+          ]
+        }
+      }
+    },
+    "message.mention_render": {
+      "_self_reminder_text": {
+        "sha256": "5d60d3e1621a579c6295c5f43c888f3f83efa24cc545b932ae10c65bb956802c",
+        "sites": {
+          "9": [
+            "mention_self_reminder",
+            "fstring",
+            {
+              "label": 1,
+              "self_id": 3
+            }
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.knowledge_base": {
+      "apply_knowledge_base": {
+        "sha256": "c0be62fec4d1ad3ab2de94c28074cfffbb3fba9d188540cdfb53b12babb119c7",
+        "sites": {
+          "123": [
+            "kb_results",
+            "fstring",
+            {
+              "kb_result": 1
+            }
+          ]
+        }
+      }
+    },
+    "utils.image_input": {
+      "prepare_request_images": {
+        "sha256": "054d91fca18a23e9633ed6a0ead832bf8e9216303749334b85adca930014ba4f",
+        "sites": {
+          "1100": [
+            "image_skipped_notice",
+            "constant",
+            {}
+          ],
+          "770": [
+            "image_animation_notice",
+            "constant",
+            {}
+          ]
+        }
+      }
+    },
+    "agent_media": {
+      "_request_img_caption": {
+        "sha256": "807839b1f216fbea482f57162970a4502fb81517f70089b648ae9c7a6ebec012",
+        "sites": {
+          "62": [
+            "animation_caption_notice",
+            "format",
+            {
+              "indices": "indices"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "4.30.5": {
+    "astr_agent_runtime.main_agent.builder": {
+      "build_main_agent": {
+        "sha256": "58a79d450f431ec320779f8335da2956ceb47ae3aca82bc7b131bbbb9844d0bd",
+        "sites": {
+          "580": [
+            "tools_progressive",
+            "name",
+            {}
+          ],
+          "584": [
+            "live",
+            "name",
+            {}
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.persona": {
+      "apply_persona": {
+        "sha256": "8954bb71c0f16bfffcb394350470087ca9b2c7aa5fec665b37ee5cd9bd743cc5",
+        "sites": {
+          "69": [
+            "chatui_genui",
+            "name",
+            {}
+          ],
+          "155": [
+            "chatui_persona",
+            "name",
+            {}
+          ]
+        }
+      },
+      "apply_safety_instructions": {
+        "sha256": "47ab0c082f67fe2662da5dc313d5ad9307156f1f37f93f51266ce33638108571",
+        "sites": {
+          "33": [
+            "safety",
+            "name",
+            {}
+          ]
+        }
+      },
+      "apply_skills": {
+        "sha256": "6dc397dead68c3380ade7e67ea37ae59c140f1fa80f61300f4a25786211921f3",
+        "sites": {
+          "291": [
+            "skills_no_runtime",
+            "constant",
+            {}
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.workspace": {
+      "apply_workspace_instructions": {
+        "sha256": "b837c59e1c587f2b44bd9e5bfd9ae4dbbdc522b092ace0f5d30c167a9e7a8e13",
+        "sites": {
+          "107": [
+            "workspace_extra_source",
+            "joined",
+            {
+              "path": "extra_prompt_path",
+              "text": "extra_prompt"
+            }
+          ],
+          "29": [
+            "workspace_extra_header",
+            "header",
+            {}
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.computer_use": {
+      "_build_local_mode_prompt": {
+        "sha256": "7e7ea9085b51a03498d2264f9842df667e96404c6bd13373fcbb3e886e7086c0",
+        "sites": {
+          "23": [
+            "shell_posix",
+            "constant",
+            {}
+          ],
+          "37": [
+            "shell_pwsh",
+            "constant",
+            {}
+          ],
+          "39": [
+            "shell_win",
+            "constant",
+            {}
+          ],
+          "27": [
+            "local",
+            "joined",
+            {
+              "os": "system_name",
+              "shell": "shell_hint"
+            }
+          ],
+          "46": [
+            "local_windows_appcontainer",
+            "constant",
+            {}
+          ]
+        }
+      },
+      "_apply_sandbox_tools": {
+        "sha256": "5a5787ce7b1de8d60d0ffe9f367926c2681d25f1f0921cbd4d60fe5e2e165810",
+        "sites": {
+          "117": [
+            "neo_path",
+            "constant",
+            {}
+          ],
+          "120": [
+            "neo_skills",
+            "constant",
+            {}
+          ],
+          "149": [
+            "cua",
+            "constant",
+            {}
+          ],
+          "265": [
+            "sandbox",
+            "name",
+            {}
+          ]
+        }
+      },
+      "apply_computer_use": {
+        "sha256": "457b015fd4e2dac877cadc2af0864779334243e1e8d2ce85e1f277a154fa3eb8",
+        "sites": {
+          "107": [
+            "local_network",
+            "name",
+            {}
+          ],
+          "127": [
+            "local_network",
+            "name",
+            {}
+          ]
+        }
+      },
+      "get_workspace_instructions": {
+        "sha256": "10c54868b0049e346668cab66c93efe7bcfb79709ea4f0de08b4ec13fc50ca29",
+        "sites": {
+          "15": [
+            "workspace",
+            "joined",
+            {
+              "workspace": "workspace_root"
+            }
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.web_search": {
+      "_get_citation_instructions": {
+        "sha256": "6a7d2f797487feaa51547b9f8699cd2ccd31bc481269d4666447098e6e26e88f",
+        "sites": {
+          "35": [
+            "web_citation",
+            "name",
+            {}
+          ],
+          "55": [
+            "web_citation",
+            "name",
+            {}
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.subagent": {
+      "apply_subagents": {
+        "sha256": "105e46e52acc4d905e9cbbbb3ff978aef6b5ef7e8c9daeb6043bcea045f9429d",
+        "sites": {
+          "131": [
+            "subagent",
+            "fstring",
+            {
+              "agent_configs": 1
+            }
+          ]
+        }
+      }
+    },
+    "skills.skill_manager": {
+      "build_skills_prompt": {
+        "sha256": "7b08a917d0580a637d40ed08a070be7ca066c38f4b5181acf3d6ec9059a2dc7e",
+        "sites": {
+          "115": [
+            "skill_no_desc",
+            "constant",
+            {}
+          ],
+          "191": [
+            "skill_read_more",
+            "constant",
+            {}
+          ],
+          "135": [
+            "skill_row",
+            "joined",
+            {
+              "name": "display_name",
+              "description": "description",
+              "path": "rendered_path"
+            }
+          ],
+          "38": [
+            "skills",
+            "joined",
+            {
+              "skills": "skills_block",
+              "example_command": "example_command"
+            }
+          ]
+        }
+      }
+    },
+    "star.context": {
+      "Context.tool_loop_agent": {
+        "sha256": "99745e095d44d81b8fe134898168cdf6b9c093deab1a4bc39cda2c52dfce8bc4",
+        "sites": {
+          "399": [
+            "local_network",
+            "name",
+            {}
+          ],
+          "495": [
+            "local_network",
+            "name",
+            {}
+          ]
+        }
+      }
+    },
+    "pipeline.process_stage.method.agent_sub_stages.webchat": {
+      "generate_conversation_title": {
+        "sha256": "541579daaac77232c96ee82707a3095f05d31527ed443583cab128ac4c9c6149",
+        "sites": {
+          "127": [
+            "chatui_title",
+            "constant",
+            {}
+          ],
+          "128": [
+            "chatui_title_query",
+            "joined",
+            {
+              "user_prompt": "user_prompt"
+            }
+          ]
+        }
+      }
+    },
+    "cron.manager": {
+      "CronJobManager._run_active_agent_job": {
+        "sha256": "22a473bf086d76bb59d8146f63901377be9aff5f626a72a7c502e3c57e560497",
+        "sites": {
+          "149": [
+            "cron",
+            "format",
+            {
+              "cron_job": "cron_job"
+            }
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.tool_executor": {
+      "FunctionToolExecutor._do_handoff_background": {
+        "sha256": "988e920cd67ea5a4120a05924b6b9d9eb8104e4c5e2edcf8b94546614bb35c2d",
+        "sites": {
+          "134": [
+            "background",
+            "format",
+            {
+              "background_task_result": "background_task_result"
+            }
+          ]
+        }
+      },
+      "FunctionToolExecutor._execute_background": {
+        "sha256": "94e82d80560b68ca17c2f744279ac73e7ec8253991107d702f73c693ca4982a4",
+        "sites": {
+          "108": [
+            "background",
+            "format",
+            {
+              "background_task_result": "background_task_result"
+            }
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.subagents.delivery": {
+      "AgentResultDelivery._notify": {
+        "sha256": "3a31f1ca7bd575004ad2187bf251dab0d60166b00dd916cacc767ad84d5a18df",
+        "sites": {
+          "346": [
+            "subagent_result_prompt",
+            "constant",
+            {}
+          ]
+        }
+      }
+    },
+    "agent.runners.tool_loop_agent_runner": {
+      "ToolLoopAgentRunner._append_pending_follow_ups": {
+        "sha256": "060bb6eb82d33f2b57f414ada92679fc7b1222b36dd9594948f2d7fe19af0b20",
+        "sites": {
+          "162": [
+            "steer_reminder",
+            "constant",
+            {}
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._build_tool_requery_context": {
+        "sha256": "19770f656d7c324488a48858931a484acccdd5d40738f785d688cec791ba7760",
+        "sites": {
+          "22": [
+            "skills_like_requery",
+            "attr_format",
+            {
+              "tool_names": "tool_names"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._resolve_tool_exec": {
+        "sha256": "6a27e2db5b38ffd92c7fd54fc9cf3ae0dbeffa80f5f62e7c0669a79ec84a8837",
+        "sites": {
+          "276": [
+            "skills_like_requery_repair",
+            "attr",
+            {
+              "attr": "SKILLS_LIKE_REQUERY_REPAIR_INSTRUCTION"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._step": {
+        "sha256": "2827ba59a52b28bda5452ced8a58150903a27421d9e4e4a98ce7a24721e6d2e1",
+        "sites": {
+          "882": [
+            "max_steps_reached",
+            "attr",
+            {
+              "attr": "MAX_STEPS_REACHED_PROMPT"
+            }
+          ],
+          "1070": [
+            "step_budget_80",
+            "constant",
+            {}
+          ],
+          "1073": [
+            "step_budget_90",
+            "constant",
+            {}
+          ],
+          "1076": [
+            "step_budget_95",
+            "constant",
+            {}
+          ],
+          "1247": [
+            "step_budget_notice",
+            "fstring",
+            {
+              "percent": 1,
+              "used_steps": 3,
+              "max_steps": 5,
+              "remaining": 7,
+              "guidance": 9
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._step_until_done": {
+        "sha256": "b03ff5e87a94bb4d9fe1fb2f42638a52082e386ec546b2e746097f2e8c459f23",
+        "sites": {
+          "139": [
+            "max_steps_reached",
+            "attr",
+            {
+              "attr": "MAX_STEPS_REACHED_PROMPT"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._build_repeated_tool_call_guidance": {
+        "sha256": "48bfd33fc65eedc490e6a0733bdf9fa88d0adf7779d48ab61169753d8e50da5f",
+        "sites": {
+          "16": [
+            "repeated_tool_l1",
+            "attr_format",
+            {
+              "tool_name": "tool_name",
+              "streak": "streak"
+            }
+          ],
+          "27": [
+            "repeated_tool_l3",
+            "attr_format",
+            {
+              "tool_name": "tool_name",
+              "streak": "streak"
+            }
+          ],
+          "31": [
+            "repeated_tool_l2",
+            "attr_format",
+            {
+              "tool_name": "tool_name",
+              "streak": "streak"
+            }
+          ]
+        }
+      },
+      "ToolLoopAgentRunner._materialize_large_tool_result": {
+        "sha256": "41c768086879f8d07a661877f8fee3f79ca177be225ec557e972d91164fc4e7f",
+        "sites": {
+          "25": [
+            "tool_overflow_notice",
+            "attr_format",
+            {
+              "overflow_path": "overflow_path",
+              "read_tool_hint": "read_tool_hint"
+            }
+          ]
+        }
+      }
+    },
+    "agent.context.compressor": {
+      "LLMSummaryCompressor.__init__": {
+        "sha256": "56f4ba3c37d8d6a34d9e999bc2c72f50195c558d9f8f62603c42ebc30f00ef53",
+        "sites": {
+          "64": [
+            "compress_default_instruction",
+            "constant",
+            {}
+          ]
+        }
+      },
+      "LLMSummaryCompressor.__call__": {
+        "sha256": "6ed4aa34d0dc35bcabbb2430834ccffe731bd7f8899d09bd9c83ab14b52849f7",
+        "sites": {
+          "530": [
+            "compress_request",
+            "fstring",
+            {
+              "instruction": 1,
+              "continuation": 3
+            }
+          ],
+          "854": [
+            "compress_task_continuation",
+            "attr",
+            {
+              "attr": "TASK_CONTINUATION_INSTRUCTION"
+            }
+          ]
+        }
+      }
+    },
+    "agent_input": {
+      "append_system_reminders": {
+        "sha256": "85c3aa446511edca998bdad881cb13f1ce5fa3e36926d6dcccecb3ee1217d8da",
+        "sites": {
+          "90": [
+            "reminder_user",
+            "fstring",
+            {
+              "user_id": 1,
+              "user_nickname": 3
+            }
+          ],
+          "197": [
+            "reminder_group",
+            "fstring",
+            {
+              "group_name": 1
+            }
+          ],
+          "121": [
+            "reminder_datetime",
+            "fstring",
+            {
+              "current_time": 1,
+              "weekday": 3
+            }
+          ]
+        }
+      }
+    },
+    "message.mention_render": {
+      "_self_reminder_text": {
+        "sha256": "5d60d3e1621a579c6295c5f43c888f3f83efa24cc545b932ae10c65bb956802c",
+        "sites": {
+          "9": [
+            "mention_self_reminder",
+            "fstring",
+            {
+              "label": 1,
+              "self_id": 3
+            }
+          ]
+        }
+      }
+    },
+    "astr_agent_runtime.main_agent.knowledge_base": {
+      "apply_knowledge_base": {
+        "sha256": "c0be62fec4d1ad3ab2de94c28074cfffbb3fba9d188540cdfb53b12babb119c7",
+        "sites": {
+          "123": [
+            "kb_results",
+            "fstring",
+            {
+              "kb_result": 1
+            }
+          ]
+        }
+      }
+    },
+    "utils.image_input": {
+      "prepare_request_images": {
+        "sha256": "054d91fca18a23e9633ed6a0ead832bf8e9216303749334b85adca930014ba4f",
+        "sites": {
+          "1100": [
+            "image_skipped_notice",
+            "constant",
+            {}
+          ],
+          "770": [
+            "image_animation_notice",
+            "constant",
+            {}
+          ]
+        }
+      }
+    },
+    "agent_media": {
+      "_request_img_caption": {
+        "sha256": "807839b1f216fbea482f57162970a4502fb81517f70089b648ae9c7a6ebec012",
+        "sites": {
+          "62": [
+            "animation_caption_notice",
+            "format",
+            {
+              "indices": "indices"
+            }
+          ]
+        }
+      }
     }
   }
 }

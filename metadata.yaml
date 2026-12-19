@@ -1,5 +1,12 @@
 name: astrbot_plugin_native_prompt_cn
 display_name: AstrBot 原生提示词定制
 author: qyhg
-version: v0.3.0
-desc: 在原生组装点定制系统提示词，默认同义中文，不改写其他插件内容。
+version: v1.0.0
+desc: 在原生组装点可视化定制 AstrBot 系统与运行期提示词，支持逐块开关、查看原生提示词与自定义文案，默认直译中文。
+astrbot_version: '>=4.29.4'
+repo: https://github.com/rainy-rice-moon/astrbot_plugin_native_prompt_cn
+views:
+  - name: prompts
+    target: plugin_page
+    title: 原生提示词工作台
+    description: 可视化查看 AstrBot 原生提示词、逐块开关控制、直译中文与自定义文案编辑。
