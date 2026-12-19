@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ast
 import copy
+import functools
 import hashlib
 import importlib
 import importlib.util
@@ -10,11 +11,12 @@ import json
 import platform
 import re
 import sys
+from collections import deque
 from pathlib import Path
-from types import CodeType
+from types import CodeType, FunctionType
 
 ROOT = Path(__file__).parent
-PLUGIN_VERSION = 'v1.0.0'
+PLUGIN_VERSION = 'v1.0.1'
 LEGACY_VERSION = '4.29.4'
 MODERN_VERSIONS = ('4.30.5', '4.30.4', '4.30.3')
 NEW_VERSION = MODERN_VERSIONS[0]
@@ -277,6 +279,56 @@ def code_objects(code: CodeType):
         if isinstance(child, CodeType):
             yield child.co_qualname, child
             yield from code_objects(child)
+
+
+def _resolve_original_function(target, expected_code: CodeType, expected_globals: dict) -> tuple[FunctionType, bool]:
+    """Locate the genuine upstream FunctionType even when wrapped by another plugin.
+
+    Only accepts a FunctionType whose __code__ matches the on-disk compiled original
+    and whose __globals__ is the target module's namespace, so replaced/forked
+    implementations are still rejected safely.
+    """
+    direct = getattr(target, '__func__', target)
+    if isinstance(direct, FunctionType) and direct.__code__ == expected_code and direct.__globals__ is expected_globals:
+        return direct, False
+
+    matches: list[FunctionType] = []
+    seen: set[int] = set()
+    queue = deque([(direct, 0)])
+    while queue:
+        cur, depth = queue.popleft()
+        if cur is None or id(cur) in seen or depth > 8:
+            continue
+        seen.add(id(cur))
+        if isinstance(cur, FunctionType):
+            if cur.__code__ == expected_code and cur.__globals__ is expected_globals:
+                matches.append(cur)
+                continue
+        next_items = []
+        wrapped = getattr(cur, '__wrapped__', None)
+        if wrapped is not None:
+            next_items.append(wrapped)
+        func_attr = getattr(cur, '__func__', None)
+        if func_attr is not None and func_attr is not cur:
+            next_items.append(func_attr)
+        if isinstance(cur, functools.partial):
+            next_items.append(cur.func)
+        closure = getattr(cur, '__closure__', None)
+        if isinstance(closure, tuple):
+            for cell in closure:
+                try:
+                    val = cell.cell_contents
+                except ValueError:
+                    continue
+                if callable(val):
+                    next_items.append(val)
+        for item in next_items:
+            if id(item) not in seen:
+                queue.append((item, depth + 1))
+
+    if len(matches) == 1:
+        return matches[0], True
+    raise ValueError('运行时实现与磁盘源码不一致')
 
 
 def _resolve_module_or_local_const(module, fn_node: ast.AST, name: str) -> str | None:
@@ -595,10 +647,8 @@ class Patches:
                     target = module
                     for part in qualname.split('.'):
                         target = getattr(target, part)
-                    fn = getattr(target, '__func__', target)
+                    fn, via_wrapper = _resolve_original_function(target, originals[qualname], namespace)
                     old = fn.__code__
-                    if old != originals[qualname]:
-                        raise ValueError('运行时实现与磁盘源码不一致')
                     # The structural hash pins the AST walk order. Moving the function
                     # or adding blank lines/comments does not change its site indices.
                     candidate = copy.deepcopy(node)
@@ -614,7 +664,7 @@ class Patches:
                     if sorted(rewrite.hits) != sorted(rules):
                         raise ValueError('组装点缺失或重复')
                     node.body = candidate.body
-                    changed.append((qualname, fn, old, matched_spec, extracted))
+                    changed.append((qualname, fn, old, matched_spec, extracted, via_wrapper))
                 except (AttributeError, KeyError, TypeError, IndexError, ValueError) as exc:
                     reason = str(exc)
                     self.skipped[f'{module_name}.{qualname}'] = reason
@@ -626,13 +676,13 @@ class Patches:
                 codes = dict(code_objects(compile(ast.fix_missing_locations(tree), filename, 'exec', dont_inherit=True)))
             except (TypeError, ValueError, SyntaxError) as exc:
                 reason = f'补丁编译失败 ({type(exc).__name__})'
-                for qualname, _fn, _old, spec, _ext in changed:
+                for qualname, _fn, _old, spec, _ext, _wrapped in changed:
                     self.skipped[f'{module_name}.{qualname}'] = reason
                     for rule in spec['sites'].values():
                         self.key_skip_reasons.setdefault(rule[0], []).append(f'{module_name}.{qualname}: {reason}')
                 continue
             module_pending = []
-            for qualname, fn, old, spec, extracted in changed:
+            for qualname, fn, old, spec, extracted, via_wrapper in changed:
                 new = codes.get(qualname)
                 if new is None or old.co_freevars != new.co_freevars:
                     reason = '补丁实现不兼容'
@@ -648,6 +698,7 @@ class Patches:
                         'module': 'astrbot.core.' + module_name,
                         'qualname': qualname,
                         'kind': rule[1],
+                        'wrapped': via_wrapper,
                     })
                 for key, val in extracted.items():
                     self.live_native.setdefault(key, val)

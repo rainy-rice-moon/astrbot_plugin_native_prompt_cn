@@ -1345,6 +1345,47 @@ async def smoke(source, version, work):
         cron_module.__file__ = cron_file
     assert await fixtures.run() == original
 
+    # Verify safe wrapper-unwrapping coexistence (AstrNa-style closure wrapper + functools.wraps)
+    if modern:
+        import functools
+
+        R = fixtures.runner_mod.ToolLoopAgentRunner
+        orig_append = R._append_pending_follow_ups
+        orig_requery = R._build_tool_requery_context
+        outer_hits = []
+
+        async def closure_wrapped_append(self_r):
+            outer_hits.append('append')
+            return await orig_append(self_r)
+
+        @functools.wraps(orig_requery)
+        def wraps_requery(self_r, *a, **kw):
+            outer_hits.append('requery')
+            return orig_requery(self_r, *a, **kw)
+
+        R._append_pending_follow_ups = closure_wrapped_append
+        R._build_tool_requery_context = wraps_requery
+        coexist = Patches({}, LOG, version=version)
+        try:
+            coexist.install()
+            assert not coexist.skipped, coexist.skipped
+            assert len(coexist.saved) == len(sources.targets)
+            assert R._append_pending_follow_ups is closure_wrapped_append
+            assert R._build_tool_requery_context is wraps_requery
+            assert any(s.get('wrapped') for s in coexist.key_sources['steer_reminder'])
+            assert any(s.get('wrapped') for s in coexist.key_sources['skills_like_requery'])
+            out_wrapped = await fixtures.run_modern_extras()
+            assert 'append' in outer_hits and 'requery' in outer_hits
+            assert '这是当前轮次的插话引导' in out_wrapped['steer_reminder']
+            assert '你已决定调用以下工具' in out_wrapped['skills_like_requery']
+        finally:
+            coexist.uninstall()
+            assert R._append_pending_follow_ups is closure_wrapped_append
+            assert R._build_tool_requery_context is wraps_requery
+            R._append_pending_follow_ups = orig_append
+            R._build_tool_requery_context = orig_requery
+        assert await fixtures.run() == original
+
     # Web API end-to-end tests
     await verify_web_api(version, groups)
 

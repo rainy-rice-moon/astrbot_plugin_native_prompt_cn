@@ -1660,7 +1660,9 @@ dialog::backdrop {
       ]));
     }
     if (item.sources && item.sources.length) {
-      const srcStr = item.sources.map(s => `${s.module.replace('astrbot.core.', '')}.${s.qualname}`).join(' / ');
+      const srcStr = item.sources
+        .map(s => `${s.module.replace('astrbot.core.', '')}.${s.qualname}${s.wrapped ? ' (共存包装)' : ''}`)
+        .join(' / ');
       metaRow.appendChild(node('span', { class: 'detail-meta-item' }, [
         node('span', { text: '挂载点：' }),
         node('span', { class: 'mono', text: srcStr }),

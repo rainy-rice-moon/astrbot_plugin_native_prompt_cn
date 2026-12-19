@@ -4,7 +4,7 @@
 
 **`astrbot_plugin_native_prompt_cn`** · 在原生组装点可视化定制 AstrBot 提示词，支持逐块开关、原文对照与自定义编辑，默认直译中文
 
-[![Version](https://img.shields.io/badge/Version-v1.0.0-5B8FF9?style=flat-square)](https://github.com/rainy-rice-moon/astrbot_plugin_native_prompt_cn)
+[![Version](https://img.shields.io/badge/Version-v1.0.1-5B8FF9?style=flat-square)](https://github.com/rainy-rice-moon/astrbot_plugin_native_prompt_cn)
 [![AstrBot](https://img.shields.io/badge/AstrBot-4.29.4%20%7C%204.30.3%20--%204.30.5-7C5CFC?style=flat-square)](#工作原理与兼容性)
 [![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13%2B-2E8B57?style=flat-square)](#python-版本兼容说明)
 
